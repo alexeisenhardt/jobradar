@@ -1,0 +1,490 @@
+{
+  "version": 4,
+  "terraform_version": "1.5.7",
+  "serial": 21,
+  "lineage": "f7e96d9b-4757-790a-aeb5-6d23008404f3",
+  "outputs": {
+    "artifact_registry_repository": {
+      "value": "europe-west1-docker.pkg.dev/***REMOVED-PROJECT-ID***/jobradar",
+      "type": "string"
+    },
+    "service_url": {
+      "value": "",
+      "type": "string"
+    }
+  },
+  "resources": [
+    {
+      "mode": "data",
+      "type": "google_billing_account",
+      "name": "account",
+      "provider": "provider[\"registry.terraform.io/hashicorp/google\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "billing_account": "***REMOVED-BILLING-ID***",
+            "currency_code": "EUR",
+            "display_name": "techradar",
+            "id": "***REMOVED-BILLING-ID***",
+            "lookup_projects": true,
+            "name": "billingAccounts/***REMOVED-BILLING-ID***",
+            "open": true,
+            "project_ids": [
+              "***REMOVED-PROJECT-ID***"
+            ]
+          },
+          "sensitive_attributes": []
+        }
+      ]
+    },
+    {
+      "mode": "data",
+      "type": "google_project",
+      "name": "current",
+      "provider": "provider[\"registry.terraform.io/hashicorp/google\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "auto_create_network": null,
+            "billing_account": "***REMOVED-BILLING-ID***",
+            "deletion_policy": "PREVENT",
+            "effective_labels": {},
+            "folder_id": null,
+            "id": "projects/***REMOVED-PROJECT-ID***",
+            "labels": {},
+            "name": "techradar",
+            "number": "***REMOVED-PROJECT-NUMBER***",
+            "org_id": null,
+            "project_id": "***REMOVED-PROJECT-ID***",
+            "tags": null,
+            "terraform_labels": {}
+          },
+          "sensitive_attributes": []
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "google_artifact_registry_repository",
+      "name": "jobradar",
+      "provider": "provider[\"registry.terraform.io/hashicorp/google\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "cleanup_policies": [],
+            "cleanup_policy_dry_run": false,
+            "create_time": "2026-03-10T22:18:58.390384Z",
+            "description": "Docker images for JobRadar",
+            "docker_config": [],
+            "effective_labels": {
+              "goog-terraform-provisioned": "true"
+            },
+            "format": "DOCKER",
+            "id": "projects/***REMOVED-PROJECT-ID***/locations/europe-west1/repositories/jobradar",
+            "kms_key_name": "",
+            "labels": {},
+            "location": "europe-west1",
+            "maven_config": [],
+            "mode": "STANDARD_REPOSITORY",
+            "name": "jobradar",
+            "project": "***REMOVED-PROJECT-ID***",
+            "remote_repository_config": [],
+            "repository_id": "jobradar",
+            "terraform_labels": {
+              "goog-terraform-provisioned": "true"
+            },
+            "timeouts": null,
+            "update_time": "2026-03-10T22:21:16.162797Z",
+            "virtual_repository_config": [],
+            "vulnerability_scanning_config": [
+              {
+                "enablement_config": "",
+                "enablement_state": "SCANNING_DISABLED",
+                "enablement_state_reason": "API containerscanning.googleapis.com is not enabled."
+              }
+            ]
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19"
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "google_billing_budget",
+      "name": "monthly",
+      "provider": "provider[\"registry.terraform.io/hashicorp/google\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "all_updates_rule": [],
+            "amount": [
+              {
+                "last_period_amount": false,
+                "specified_amount": [
+                  {
+                    "currency_code": "EUR",
+                    "nanos": 0,
+                    "units": "1"
+                  }
+                ]
+              }
+            ],
+            "billing_account": "***REMOVED-BILLING-ID***",
+            "budget_filter": [
+              {
+                "calendar_period": "MONTH",
+                "credit_types": [],
+                "credit_types_treatment": "INCLUDE_ALL_CREDITS",
+                "custom_period": [],
+                "labels": {},
+                "projects": [
+                  "projects/***REMOVED-PROJECT-ID***"
+                ],
+                "resource_ancestors": [],
+                "services": [],
+                "subaccounts": []
+              }
+            ],
+            "display_name": "JobRadar monthly budget",
+            "id": "billingAccounts/***REMOVED-BILLING-ID***/budgets/77f561db-f63d-49f8-ac53-922908b1296f",
+            "name": "77f561db-f63d-49f8-ac53-922908b1296f",
+            "ownership_scope": "",
+            "threshold_rules": [
+              {
+                "spend_basis": "CURRENT_SPEND",
+                "threshold_percent": 0.5
+              },
+              {
+                "spend_basis": "CURRENT_SPEND",
+                "threshold_percent": 0.9
+              },
+              {
+                "spend_basis": "CURRENT_SPEND",
+                "threshold_percent": 1
+              }
+            ],
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "data.google_billing_account.account"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "google_cloud_run_v2_service",
+      "name": "jobradar",
+      "provider": "provider[\"registry.terraform.io/hashicorp/google\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "annotations": {},
+            "binary_authorization": [],
+            "build_config": [],
+            "client": "",
+            "client_version": "",
+            "conditions": [
+              {
+                "execution_reason": "",
+                "last_transition_time": "2026-03-10T22:23:06.329697Z",
+                "message": "Revision 'jobradar-00001-2hq' is not ready and cannot serve traffic. The user-provided container failed to start and listen on the port defined provided by the PORT=8080 environment variable within the allocated timeout. This can happen when the container port is misconfigured or if the timeout is too short. The health check timeout can be extended. Logs for this revision might contain more information.\n\nLogs URL: https://console.cloud.google.com/logs/viewer?project=***REMOVED-PROJECT-ID***\u0026resource=cloud_run_revision/service_name/jobradar/revision_name/jobradar-00001-2hq\u0026advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22jobradar%22%0Aresource.labels.revision_name%3D%22jobradar-00001-2hq%22 \nFor more troubleshooting guidance, see https://cloud.google.com/run/docs/troubleshooting#container-failed-to-start",
+                "reason": "",
+                "revision_reason": "HEALTH_CHECK_CONTAINER_ERROR",
+                "severity": "",
+                "state": "CONDITION_FAILED",
+                "type": "RoutesReady"
+              },
+              {
+                "execution_reason": "",
+                "last_transition_time": "2026-03-10T22:23:06.336729Z",
+                "message": "The user-provided container failed to start and listen on the port defined provided by the PORT=8080 environment variable within the allocated timeout. This can happen when the container port is misconfigured or if the timeout is too short. The health check timeout can be extended. Logs for this revision might contain more information.\n\nLogs URL: https://console.cloud.google.com/logs/viewer?project=***REMOVED-PROJECT-ID***\u0026resource=cloud_run_revision/service_name/jobradar/revision_name/jobradar-00001-2hq\u0026advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22jobradar%22%0Aresource.labels.revision_name%3D%22jobradar-00001-2hq%22 \nFor more troubleshooting guidance, see https://cloud.google.com/run/docs/troubleshooting#container-failed-to-start",
+                "reason": "",
+                "revision_reason": "HEALTH_CHECK_CONTAINER_ERROR",
+                "severity": "",
+                "state": "CONDITION_FAILED",
+                "type": "ConfigurationsReady"
+              }
+            ],
+            "create_time": "2026-03-10T22:21:45.240860Z",
+            "creator": "eisenhardt2001@gmail.com",
+            "custom_audiences": [],
+            "delete_time": "",
+            "deletion_protection": true,
+            "description": "",
+            "effective_annotations": {},
+            "effective_labels": {
+              "goog-terraform-provisioned": "true"
+            },
+            "etag": "\"CMizws0GEICR_zU/cHJvamVjdHMvZ2VuLWxhbmctY2xpZW50LTAzMTk0NjU5MDIvbG9jYXRpb25zL2V1cm9wZS13ZXN0MS9zZXJ2aWNlcy9qb2JyYWRhcg\"",
+            "expire_time": "",
+            "generation": "1",
+            "id": "projects/***REMOVED-PROJECT-ID***/locations/europe-west1/services/jobradar",
+            "ingress": "INGRESS_TRAFFIC_ALL",
+            "invoker_iam_disabled": false,
+            "labels": {},
+            "last_modifier": "eisenhardt2001@gmail.com",
+            "latest_created_revision": "projects/***REMOVED-PROJECT-ID***/locations/europe-west1/services/jobradar/revisions/jobradar-00001-2hq",
+            "latest_ready_revision": "",
+            "launch_stage": "GA",
+            "location": "europe-west1",
+            "name": "jobradar",
+            "observed_generation": "1",
+            "project": "***REMOVED-PROJECT-ID***",
+            "reconciling": false,
+            "scaling": [],
+            "template": [
+              {
+                "annotations": {},
+                "containers": [
+                  {
+                    "args": [],
+                    "base_image_uri": "",
+                    "build_info": [],
+                    "command": [],
+                    "depends_on": [],
+                    "env": [
+                      {
+                        "name": "GEMINI_API_KEY",
+                        "value": "",
+                        "value_source": [
+                          {
+                            "secret_key_ref": [
+                              {
+                                "secret": "gemini-api-key",
+                                "version": "latest"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "image": "europe-west1-docker.pkg.dev/***REMOVED-PROJECT-ID***/jobradar/jobradar:latest",
+                    "liveness_probe": [],
+                    "name": "",
+                    "ports": [
+                      {
+                        "container_port": 8080,
+                        "name": "http1"
+                      }
+                    ],
+                    "resources": [
+                      {
+                        "cpu_idle": false,
+                        "limits": {
+                          "cpu": "1",
+                          "memory": "512Mi"
+                        },
+                        "startup_cpu_boost": false
+                      }
+                    ],
+                    "startup_probe": [
+                      {
+                        "failure_threshold": 1,
+                        "grpc": [],
+                        "http_get": [],
+                        "initial_delay_seconds": 0,
+                        "period_seconds": 240,
+                        "tcp_socket": [
+                          {
+                            "port": 8080
+                          }
+                        ],
+                        "timeout_seconds": 240
+                      }
+                    ],
+                    "volume_mounts": [],
+                    "working_dir": ""
+                  }
+                ],
+                "encryption_key": "",
+                "execution_environment": "",
+                "gpu_zonal_redundancy_disabled": false,
+                "labels": {},
+                "max_instance_request_concurrency": 80,
+                "node_selector": [],
+                "revision": "",
+                "scaling": [
+                  {
+                    "max_instance_count": 1,
+                    "min_instance_count": 0
+                  }
+                ],
+                "service_account": "***REMOVED-PROJECT-NUMBER***-compute@developer.gserviceaccount.com",
+                "session_affinity": false,
+                "timeout": "300s",
+                "volumes": [],
+                "vpc_access": []
+              }
+            ],
+            "terminal_condition": [
+              {
+                "execution_reason": "",
+                "last_transition_time": "2026-03-10T22:23:06.329697Z",
+                "message": "Revision 'jobradar-00001-2hq' is not ready and cannot serve traffic. The user-provided container failed to start and listen on the port defined provided by the PORT=8080 environment variable within the allocated timeout. This can happen when the container port is misconfigured or if the timeout is too short. The health check timeout can be extended. Logs for this revision might contain more information.\n\nLogs URL: https://console.cloud.google.com/logs/viewer?project=***REMOVED-PROJECT-ID***\u0026resource=cloud_run_revision/service_name/jobradar/revision_name/jobradar-00001-2hq\u0026advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22jobradar%22%0Aresource.labels.revision_name%3D%22jobradar-00001-2hq%22 \nFor more troubleshooting guidance, see https://cloud.google.com/run/docs/troubleshooting#container-failed-to-start",
+                "reason": "",
+                "revision_reason": "HEALTH_CHECK_CONTAINER_ERROR",
+                "severity": "",
+                "state": "CONDITION_FAILED",
+                "type": "Ready"
+              }
+            ],
+            "terraform_labels": {
+              "goog-terraform-provisioned": "true"
+            },
+            "timeouts": null,
+            "traffic": [
+              {
+                "percent": 100,
+                "revision": "",
+                "tag": "",
+                "type": "TRAFFIC_TARGET_ALLOCATION_TYPE_LATEST"
+              }
+            ],
+            "traffic_statuses": [],
+            "uid": "5d3efacd-d36b-4c09-9859-915d3c0f737a",
+            "update_time": "2026-03-10T22:23:04.113232Z",
+            "uri": "",
+            "urls": [
+              "https://jobradar-***REMOVED-PROJECT-NUMBER***.europe-west1.run.app"
+            ]
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "google_artifact_registry_repository.jobradar",
+            "google_secret_manager_secret.gemini_api_key"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "google_cloud_run_v2_service_iam_member",
+      "name": "public",
+      "provider": "provider[\"registry.terraform.io/hashicorp/google\"]",
+      "instances": []
+    },
+    {
+      "mode": "managed",
+      "type": "google_secret_manager_secret",
+      "name": "gemini_api_key",
+      "provider": "provider[\"registry.terraform.io/hashicorp/google\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "annotations": {},
+            "create_time": "2026-03-10T22:18:46.574291Z",
+            "deletion_protection": false,
+            "effective_annotations": {},
+            "effective_labels": {
+              "goog-terraform-provisioned": "true"
+            },
+            "expire_time": "",
+            "id": "projects/***REMOVED-PROJECT-ID***/secrets/gemini-api-key",
+            "labels": {},
+            "name": "projects/***REMOVED-PROJECT-NUMBER***/secrets/gemini-api-key",
+            "project": "***REMOVED-PROJECT-ID***",
+            "replication": [
+              {
+                "auto": [
+                  {
+                    "customer_managed_encryption": []
+                  }
+                ],
+                "user_managed": []
+              }
+            ],
+            "rotation": [],
+            "secret_id": "gemini-api-key",
+            "tags": null,
+            "terraform_labels": {
+              "goog-terraform-provisioned": "true"
+            },
+            "timeouts": null,
+            "topics": [],
+            "ttl": null,
+            "version_aliases": {},
+            "version_destroy_ttl": ""
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19"
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "google_secret_manager_secret_iam_member",
+      "name": "cloud_run_access",
+      "provider": "provider[\"registry.terraform.io/hashicorp/google\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "condition": [],
+            "etag": "BwZMsvUK9nQ=",
+            "id": "projects/***REMOVED-PROJECT-ID***/secrets/gemini-api-key/roles/secretmanager.secretAccessor/serviceAccount:***REMOVED-PROJECT-NUMBER***-compute@developer.gserviceaccount.com",
+            "member": "serviceAccount:***REMOVED-PROJECT-NUMBER***-compute@developer.gserviceaccount.com",
+            "project": "***REMOVED-PROJECT-ID***",
+            "role": "roles/secretmanager.secretAccessor",
+            "secret_id": "projects/***REMOVED-PROJECT-ID***/secrets/gemini-api-key"
+          },
+          "sensitive_attributes": [],
+          "private": "bnVsbA==",
+          "dependencies": [
+            "data.google_project.current",
+            "google_secret_manager_secret.gemini_api_key"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "google_secret_manager_secret_version",
+      "name": "gemini_api_key",
+      "provider": "provider[\"registry.terraform.io/hashicorp/google\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "create_time": "2026-03-10T22:18:49.308263Z",
+            "deletion_policy": "DELETE",
+            "destroy_time": "",
+            "enabled": true,
+            "id": "projects/***REMOVED-PROJECT-NUMBER***/secrets/gemini-api-key/versions/1",
+            "is_secret_data_base64": false,
+            "name": "projects/***REMOVED-PROJECT-NUMBER***/secrets/gemini-api-key/versions/1",
+            "secret": "projects/***REMOVED-PROJECT-ID***/secrets/gemini-api-key",
+            "secret_data": "***REMOVED***",
+            "secret_data_wo": null,
+            "secret_data_wo_version": 0,
+            "timeouts": null,
+            "version": "1"
+          },
+          "sensitive_attributes": [
+            [
+              {
+                "type": "get_attr",
+                "value": "secret_data"
+              }
+            ]
+          ],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "google_secret_manager_secret.gemini_api_key"
+          ]
+        }
+      ]
+    }
+  ],
+  "check_results": null
+}
