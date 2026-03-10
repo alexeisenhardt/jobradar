@@ -11,3 +11,9 @@ wheels/
 
 # Environment variables
 .env
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfvars
