@@ -1,0 +1,1 @@
+Ik wil stap voor stap samen met jou het project uitwerken. Ik heb nog geen ervaring met Docker, Terraform en Google Cloud. Wel, heb ik al een Google Cloud-account. De bedoeling is dat ik leer van dit portfolio-project gedurende de maak ervan. Dat jij me hierbij meeneemt in het uitwerken van zo'n applicatie.
