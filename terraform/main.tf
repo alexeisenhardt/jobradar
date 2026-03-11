@@ -5,6 +5,12 @@ terraform {
       version = "~> 6.0"
     }
   }
+
+  # To store state remotely (recommended for production), uncomment:
+  # backend "gcs" {
+  #   bucket = "<project-id>-tfstate"
+  #   prefix = "jobradar"
+  # }
 }
 
 provider "google" {

@@ -1,5 +1,10 @@
+variable "billing_account" {
+  description = "Google Cloud billing account ID"
+  type        = string
+}
+
 data "google_billing_account" "account" {
-  billing_account = "***REMOVED-BILLING-ID***"
+  billing_account = var.billing_account
 }
 
 resource "google_billing_budget" "monthly" {

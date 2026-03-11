@@ -99,8 +99,13 @@ All infrastructure is managed with Terraform in the `terraform/` directory:
 ```bash
 cd terraform
 terraform init
-terraform apply -var="gemini_api_key=your-key-here"
+terraform apply \
+  -var="project_id=your-gcp-project-id" \
+  -var="billing_account=your-billing-account-id" \
+  -var="gemini_api_key=your-key-here"
 ```
+
+For production, enable the remote backend in `main.tf` to store state in a GCS bucket instead of locally.
 
 ### Tear down
 
@@ -115,7 +120,11 @@ Two GitHub Actions workflows:
 - **PR Check** (`pr.yml`) — builds the Docker image to validate changes
 - **Deploy** (`deploy.yml`) — builds, pushes to Artifact Registry, and deploys to Cloud Run on merge to `main`
 
-Authentication uses Workload Identity Federation — no stored keys.
+Authentication uses Workload Identity Federation — no stored keys. Configure these repository variables in GitHub Settings:
+
+- `GCP_PROJECT_ID` — your Google Cloud project ID
+- `WIF_PROVIDER` — Workload Identity Federation provider resource name
+- `WIF_SERVICE_ACCOUNT` — service account email for GitHub Actions
 
 ## Project structure
 
